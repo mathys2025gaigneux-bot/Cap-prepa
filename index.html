@@ -3,6 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2c46c9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cap Prépa">
 <title>Cap Prépa</title>
 <style>html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -779,6 +785,7 @@ for (const [label, text] of [["Un devoir", "DM de maths à rendre jeudi, environ
   $("examples").append(h("button", { type: "button", onclick: () => { $("msg").value = text; $("msg").focus(); updateSend(); } }, label));
 let lastDay = today();
 setInterval(() => { if (today() !== lastDay) { lastDay = cursor = selected = today(); skipped.clear(); render(); } }, 60000);
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 show(tab);
 initStore();
 initAI();
